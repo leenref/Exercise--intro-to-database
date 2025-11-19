@@ -1,0 +1,141 @@
+create database store;
+use store;
+
+create table countries (
+    code int primary key,
+    name varchar(20) unique,
+    continent_name varchar(20) not null
+);
+
+create table users (
+    id int primary key,
+    full_name varchar(20),
+    email varchar(20) unique,
+    gender char(1) check (gender in ('m', 'f')),
+    date_of_birth varchar(15),
+    created_at datetime default current_timestamp,
+    country_code int,
+    foreign key (country_code) references countries(code)
+);
+
+create table orders (
+    id int primary key,
+    user_id int,
+    status varchar(6) check (status in ('start', 'finish')),
+    created_at datetime default current_timestamp,
+    foreign key (user_id) references users(id)
+);
+
+create table products (
+    id int primary key,
+    name varchar(10) not null,
+    price int default 0,
+    status varchar(10) check (status in ('valid', 'expired')),
+    created_at datetime default current_timestamp
+);
+
+create table order_products (
+    order_id int,
+    product_id int,
+    quantity int default 0,
+    primary key (order_id, product_id),
+    foreign key (order_id) references orders(id),
+    foreign key (product_id) references products(id)
+);
+
+#DML
+insert into countries values (1, 'saudi arabia', 'asia');
+
+insert into users (id, full_name, email, gender, date_of_birth, country_code)
+values (1, 'leen Aljohani', 'leen1@gmail.com', 'f', '2002-05-21', 1);
+
+insert into orders (id, user_id, status)
+values (1, 1, 'start');
+
+insert into products (id, name, price, status)
+values (1, 'iphone 17', 3000, 'valid');
+
+insert into order_products (order_id, product_id, quantity)
+values (1, 1, 1);
+
+update products set price = 3500, status = 'valid' where id = 1;
+
+delete from order_products where product_id = 1;
+delete from products where id = 1;
+
+
+
+insert into countries values (2, 'egypt', 'africa');
+insert into countries values(3, 'japan', 'asia');
+insert into countries values(4, 'france', 'europe');
+insert into countries values(5, 'brazil', 'south america');
+
+insert into users (id, full_name, email, gender, date_of_birth, country_code)
+values (2, 'Dayan Aljohani', 'Dayan@gmail.com', 'f', '2006-05-21', 2);
+
+insert into users (id, full_name, email, gender, date_of_birth, country_code)
+values (3, 'Nada Johani', 'nada@gmail.com', 'f', '1997-05-21', 3);
+
+insert into users (id, full_name, email, gender, date_of_birth, country_code)
+values (4, 'Ahmad Ali', 'ahmad@gmail.com', 'm', '2006-05-21', 4);
+
+insert into users (id, full_name, email, gender, date_of_birth, country_code)
+values (5, 'Ali Aljohani', 'ali@gmail.com', 'm', '2000-05-21', 5);
+
+
+insert into orders (id, user_id, status)
+values (2, 2, 'start');
+
+insert into orders (id, user_id, status)
+values (3, 3, 'finish');
+
+insert into orders (id, user_id, status)
+values (4, 4, 'finish');
+
+insert into orders (id, user_id, status)
+values (5, 5, 'start');
+
+
+insert into products (id, name, price, status)
+values (2, 'iphone 17', 3000, 'expired');
+
+insert into products (id, name, price, status)
+values (3, 'iphone 16', 2500, 'expired');
+
+insert into products (id, name, price, status)
+values (4, 'iphone 15', 2000, 'valid');
+
+insert into products (id, name, price, status)
+values (5, 'iphone 17', 4500, 'valid');
+
+
+insert into order_products (order_id, product_id, quantity)
+values (2, 2, 2);
+
+insert into order_products (order_id, product_id, quantity)
+values (3, 3, 3);
+
+insert into order_products (order_id, product_id, quantity)
+values (4, 4, 4);
+
+insert into order_products (order_id, product_id, quantity)
+values (5, 5, 5);
+
+select * from countries;
+select * from users;
+select * from orders;
+select * from products;
+select * from order_products;
+
+
+
+
+
+
+
+
+
+
+
+
+
